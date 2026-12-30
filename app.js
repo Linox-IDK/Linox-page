@@ -16,11 +16,11 @@ for (const { label, icon, url } of CONFIG.links) {
   $("links").append(a);
 }
 
-// ---- scale the card with the window (1 = a 1366x768 laptop) ----
+// ---- scale the card with the window (1 = a 1920x1080 screen) ----
 let scale = 1;
 function fit() {
   const wide = matchMedia("(min-width: 801px) and (min-aspect-ratio: 1/1)").matches;
-  scale = wide ? Math.min(2, Math.max(.75, Math.min(innerWidth / 1366, innerHeight / 720))) : 1;
+  scale = wide ? Math.min(1.2, Math.max(.85, Math.min(innerWidth / 1920, innerHeight / 1080))) : 1;
   $("card").style.zoom = scale;
 }
 addEventListener("resize", fit);
