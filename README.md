@@ -1,6 +1,6 @@
 # Linox's page
 
-A guns.lol-style link page with a Mai Sakurajima theme. Plain HTML, CSS and JavaScript, no build step.
+A guns.lol-style link page with a Itsuki Nakano theme. Plain HTML, CSS and JavaScript, no build step.
 
 **Live:** https://linox-idk.github.io/Linox-page/
 
@@ -12,7 +12,7 @@ A guns.lol-style link page with a Mai Sakurajima theme. Plain HTML, CSS and Java
 - Live Discord name, avatar, decoration, status, custom status, game and Spotify (through [Lanyard](https://github.com/Phineas/lanyard))
 - Card border and glow follow the Discord status, with Discord-style status icons
 - GitHub card: total stars, repos, followers, latest project
-- 3D tilt and parallax (mouse only), falling snow, animated tab title
+- 3D tilt and parallax (mouse only), falling confetti with a burst on enter, animated tab title
 - Card scales with the window; portrait and phone screens stack it under the art
 
 ## Change things
@@ -64,4 +64,4 @@ The Discord ID in `config.js` is public, and anyone can read that account's live
 
 ## License
 
-The code is under the [MIT license](LICENSE). The artwork in `bg.webp` and `screenshot.webp` is **not** covered: Mai Sakurajima and *Rascal Does Not Dream* belong to their respective owners. This is an unofficial fan page. Replace the image if you reuse the code.
+The code is under the [MIT license](LICENSE). The artwork in `bg.webp` and `screenshot.webp` is **not** covered: Itsuki Nakano and *The Quintessential Quintuplets* belong to their respective owners. This is an unofficial fan page. Replace the image if you reuse the code.

@@ -219,20 +219,44 @@ function connect(id) {
 if (/^\d{17,20}$/.test(CONFIG.discordId)) connect(CONFIG.discordId);
 else notice("Add your Discord user ID in config.js to show your profile here.");
 
-// ---- snow ----
-const canvas = $("snow"), ctx = canvas.getContext("2d");
-const flakes = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.8 + .4, v: Math.random() * .0007 + .0003 }));
+// ---- confetti: a slow drift, plus a burst where you click to enter ----
+const canvas = $("confetti"), ctx = canvas.getContext("2d");
+const colors = ["#ffd45c", "#ff5d8f", "#5ad1ff", "#b684ff", "#6ee7a0", "#ff9a5c"];
+const piece = () => ({ w: Math.random() * 6 + 5, spin: Math.random() * 6, c: colors[Math.random() * colors.length | 0] });
+const drift = Array.from({ length: 45 }, () => ({ ...piece(), x: Math.random(), y: Math.random(), v: Math.random() * .0008 + .0004 }));
+let burst = [];
+$("enter").addEventListener("click", e => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const x = e.clientX || innerWidth / 2, y = e.clientY || innerHeight / 2;
+  burst = Array.from({ length: 140 }, () => {
+    const a = Math.random() * Math.PI * 2, v = Math.random() * 11 + 3;
+    return { ...piece(), x, y, dx: Math.cos(a) * v, dy: Math.sin(a) * v - 5 };
+  });
+});
 function size() { canvas.width = innerWidth; canvas.height = innerHeight; }
 addEventListener("resize", size);
 size();
-(function fall(t) {
+function draw(p, x, y, t) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(p.spin + t / 600);
+  ctx.fillStyle = p.c;
+  ctx.fillRect(-p.w / 2, -p.w / 4, p.w, p.w / 2 * Math.abs(Math.cos(t / 300 + p.spin)) + 1);
+  ctx.restore();
+}
+(function fall(t = 0) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "rgb(238 244 255 / .65)";
-  for (const f of flakes) {
-    f.y = (f.y + f.v) % 1;
-    ctx.beginPath();
-    ctx.arc(f.x * canvas.width + Math.sin((t || 0) / 1500 + f.r * 9) * 10, f.y * canvas.height, f.r, 0, 7);
-    ctx.fill();
+  for (const p of drift) {
+    p.y = (p.y + p.v) % 1;
+    draw(p, p.x * canvas.width + Math.sin(t / 1400 + p.spin) * 18, p.y * canvas.height, t);
   }
+  for (const p of burst) {
+    p.dx *= .98;
+    p.dy = p.dy * .98 + .22;
+    p.x += p.dx;
+    p.y += p.dy;
+    draw(p, p.x, p.y, t);
+  }
+  burst = burst.filter(p => p.y < canvas.height + 20);
   requestAnimationFrame(fall);
 })();
