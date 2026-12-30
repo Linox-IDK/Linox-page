@@ -2,7 +2,9 @@
 
 A guns.lol-style link page with a Mai Sakurajima theme. Plain HTML, CSS and JavaScript, no build step.
 
-**Live:** https://linox-idk.github.io/linox-page/
+**Live:** https://linox-idk.github.io/Linox-page/
+
+![Screenshot of the page](screenshot.webp)
 
 ## What it does
 
@@ -35,6 +37,7 @@ The background is `bg.webp`. Colors are at the top of `style.css`.
 | `style.css` | Look, layouts and status colors |
 | `app.js` | Discord, GitHub, effects |
 | `config.js` | Your settings |
+| `screenshot.webp` | Preview image for this README |
 
 ## Run it locally
 
@@ -61,4 +64,4 @@ The Discord ID in `config.js` is public, and anyone can read that account's live
 
 ## License
 
-The code is under the [MIT license](LICENSE). The background artwork (`bg.webp`) is **not** covered: Mai Sakurajima and *Rascal Does Not Dream* belong to their respective owners. This is an unofficial fan page. Replace the image if you reuse the code.
+The code is under the [MIT license](LICENSE). The artwork in `bg.webp` and `screenshot.webp` is **not** covered: Mai Sakurajima and *Rascal Does Not Dream* belong to their respective owners. This is an unofficial fan page. Replace the image if you reuse the code.
